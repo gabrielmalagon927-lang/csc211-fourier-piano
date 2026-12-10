@@ -1,0 +1,254 @@
+<mxfile host="app.diagrams.net" modified="2026-12-10T16:42:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="fourier-piano-uml" name="Fourier Piano UML Class Diagram">
+    <mxGraphModel dx="1500" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="uml_title" value="Fourier Piano — UML Class Diagram (BMCC CSC 211 Honors)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=17;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="360" y="6" width="540" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Qt Base Classes -->
+        <mxCell id="qmainwindow" value="&lt;&lt;Qt&gt;&gt;&#xa;QMainWindow" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="140" y="52" width="160" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="qwidget" value="&lt;&lt;Qt&gt;&gt;&#xa;QWidget" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="640" y="52" width="160" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="qiodevice" value="&lt;&lt;Qt&gt;&gt;&#xa;QIODevice" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="52" width="160" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="qaudiosink" value="&lt;&lt;Qt&gt;&gt;&#xa;QAudioSink" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="52" width="160" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- MainWindow -->
+        <mxCell id="mainwindow" value="MainWindow" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="360" height="416" as="geometry" />
+        </mxCell>
+        <mxCell id="mw_attrs" value="- piano_: fourierpiano&#xa;- params_: PianoParams&#xa;- audioDevice_: AudioStreamDevice*&#xa;- audioSink_: QAudioSink*&#xa;- stackedWidget_: QStackedWidget*&#xa;- menuPage_, pianoPage_: QWidget*&#xa;- waveformWidget_: WaveformWidget*&#xa;- keyboardWidget_: PianoKeyboardWidget*&#xa;- decayDial_, stretchDial_, detuneDial_, hammerDial_: QDial*&#xa;- sustainBtn_: QPushButton*&#xa;- harmonicSliders_: array&lt;QSlider*, 12&gt;&#xa;- melodyInput_: QLineEdit*, loopCheck_: QCheckBox*&#xa;- tempoSlider_: QSlider*, seqTimer_, scopeTimer_: QTimer*&#xa;- scopeWave_: array&lt;float, 1024&gt;" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="mainwindow">
+          <mxGeometry y="28" width="360" height="222" as="geometry" />
+        </mxCell>
+        <mxCell id="mw_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" vertex="1" parent="mainwindow">
+          <mxGeometry y="250" width="360" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="mw_methods" value="+ MainWindow(parent: QWidget*)&#xa;+ ~MainWindow()&#xa;# keyPressEvent(event: QKeyEvent*): void&#xa;# keyReleaseEvent(event: QKeyEvent*): void&#xa;- mapQtKeyToNote(qtKey: int): char&#xa;- triggerNotePress(code: char): void&#xa;- triggerNoteRelease(code: char): void&#xa;- syncParamsToAudio(): void&#xa;- startTextSequence / onSequenceTick / stopTextSequence&#xa;- updateScopes(): void" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="mainwindow">
+          <mxGeometry y="258" width="360" height="158" as="geometry" />
+        </mxCell>
+
+        <!-- WaveformWidget -->
+        <mxCell id="waveform" value="WaveformWidget" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="185" width="285" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_attrs" value="- samples_: array&lt;float, 1024&gt;&#xa;- polyline_: vector&lt;QPointF&gt;" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="waveform">
+          <mxGeometry y="28" width="285" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" vertex="1" parent="waveform">
+          <mxGeometry y="72" width="285" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_methods" value="+ WaveformWidget(parent: QWidget*)&#xa;+ setSamples(samples: array&lt;float, 1024&gt;&amp;): void&#xa;# paintEvent(event: QPaintEvent*): void" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="waveform">
+          <mxGeometry y="80" width="285" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- PianoKeyboardWidget -->
+        <mxCell id="keyboard" value="PianoKeyboardWidget" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="780" y="185" width="305" height="252" as="geometry" />
+        </mxCell>
+        <mxCell id="kb_attrs" value="+ kNumWhiteKeys: int = 21 {static constexpr}&#xa;+ kNumTotalKeys: int = 36 {static constexpr}&#xa;- highlighted_: array&lt;bool, 128&gt;&#xa;- mouseHeldCode_: char" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="keyboard">
+          <mxGeometry y="28" width="305" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="kb_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" vertex="1" parent="keyboard">
+          <mxGeometry y="100" width="305" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="kb_methods" value="+ PianoKeyboardWidget(parent: QWidget*)&#xa;+ setKeyHighlighted(code: char, highlighted: bool): void&#xa;+ clearHighlights(): void&#xa;&lt;&lt;signal&gt;&gt; + keyPressed(code: char): void&#xa;&lt;&lt;signal&gt;&gt; + keyReleased(code: char): void&#xa;# paintEvent / mousePressEvent&#xa;# mouseMoveEvent / mouseReleaseEvent&#xa;- hitTestKey(pos: QPoint&amp;): char" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="keyboard">
+          <mxGeometry y="108" width="305" height="144" as="geometry" />
+        </mxCell>
+
+        <!-- KeyDef -->
+        <mxCell id="keydef" value="&lt;&lt;struct&gt;&gt; KeyDef" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="835" y="485" width="195" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="kd_attrs" value="+ code: char&#xa;+ isSharp: bool&#xa;+ whiteIndex: int" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="keydef">
+          <mxGeometry y="28" width="195" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- AudioStreamDevice -->
+        <mxCell id="audiostream" value="AudioStreamDevice" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="170" width="380" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="as_attrs" value="+ kMaxVoices: int = 16, kScopeSize: int = 1024&#xa;- piano_: const fourierpiano*&#xa;- mutex_: QMutex&#xa;- params_: PianoParams&#xa;- voices_: array&lt;SynthVoice, 16&gt;&#xa;- heldNotes_: array&lt;bool, 128&gt;&#xa;- scopeRing_: array&lt;float, 1024&gt;&#xa;- writePos_: uint32_t, scopeCleared_: bool&#xa;- activeSignal_: atomic&lt;bool&gt;" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="audiostream">
+          <mxGeometry y="28" width="380" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="as_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" vertex="1" parent="audiostream">
+          <mxGeometry y="178" width="380" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="as_methods" value="+ AudioStreamDevice(piano: const fourierpiano*, parent: QObject*)&#xa;+ setParams(p: PianoParams&amp;): void&#xa;+ pressNote(noteChar: char): void&#xa;+ releaseNote(noteChar: char): void&#xa;+ releaseAllNotes(): void&#xa;+ hasActiveSignal(): bool&#xa;+ copyScopeData(waveOut: array&lt;float, 1024&gt;&amp;): void&#xa;# readData(data: char*, maxLen: qint64): qint64&#xa;# writeData(data: char*, maxLen: qint64): qint64&#xa;# bytesAvailable(): qint64" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="audiostream">
+          <mxGeometry y="186" width="380" height="174" as="geometry" />
+        </mxCell>
+
+        <!-- PianoParams -->
+        <mxCell id="pianoparams" value="&lt;&lt;struct&gt;&gt; PianoParams" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="665" width="270" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_attrs" value="+ harmonics: array&lt;double, 12&gt;&#xa;+ decayRate: double = 2.2&#xa;+ stretchB: double = 0.00035&#xa;+ detuneCents: double = 4.0&#xa;+ hammerBrightness: double = 0.70&#xa;+ sustain: bool = false" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="pianoparams">
+          <mxGeometry y="28" width="270" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- fourierpiano -->
+        <mxCell id="fourierpiano" value="fourierpiano" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="440" y="655" width="465" height="226" as="geometry" />
+        </mxCell>
+        <mxCell id="fp_attrs" value="+ kSampleRate: int = 44100 {static constexpr}&#xa;+ kTableSize: int = 2048 {static constexpr}&#xa;- sinTable_: array&lt;float, 2049&gt;" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="fourierpiano">
+          <mxGeometry y="28" width="465" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="fp_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;" vertex="1" parent="fourierpiano">
+          <mxGeometry y="88" width="465" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="fp_methods" value="+ fourierpiano()&#xa;+ noteToFreq(noteChar: char): double&#xa;+ initVoice(v: SynthVoice&amp;, noteChar: char, freq: double, params: PianoParams&amp;): void&#xa;+ triggerRelease(v: SynthVoice&amp;, sustain: bool): void&#xa;+ nextVoiceSample(v: SynthVoice&amp;): float&#xa;+ exportWav(sequence: string, noteDurationSec: double, filename: string): void&#xa;- fastSin(phase: float): float" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="fourierpiano">
+          <mxGeometry y="96" width="465" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- SynthVoice -->
+        <mxCell id="synthvoice" value="&lt;&lt;struct&gt;&gt; SynthVoice" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="640" width="320" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_attrs" value="+ active, releasing, detuned: bool&#xa;+ noteChar: char&#xa;+ sampleIndex, activeHarmonics: int&#xa;+ env, envDecayMul, releaseMul: double&#xa;+ hammerEnv, hammerMul, hammerAmt: float&#xa;+ noiseState: uint32_t&#xa;+ lpNoise: float&#xa;+ effectiveWeight: array&lt;float, 12&gt;&#xa;+ partialDecay: array&lt;float, 12&gt;&#xa;+ partialDecayMul: array&lt;float, 12&gt;&#xa;+ phaseA, phaseIncA: array&lt;float, 12&gt;&#xa;+ phaseB, phaseIncB: array&lt;float, 12&gt;" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="synthvoice">
+          <mxGeometry y="28" width="320" height="232" as="geometry" />
+        </mxCell>
+
+        <!-- Inheritance Edges -->
+        <mxCell id="inh_mw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=10;" edge="1" parent="1" source="mainwindow" target="qmainwindow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inh_wf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.35;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="waveform" target="qwidget">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="598" y="135" />
+              <mxPoint x="696" y="135" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="inh_kb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.65;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="keyboard" target="qwidget">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="932" y="135" />
+              <mxPoint x="744" y="135" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="inh_as" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=10;exitX=0.2;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="audiostream" target="qiodevice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Composition & Ownership Edges -->
+        <mxCell id="comp_mw_wf" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;exitX=1;exitY=0.21;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="mainwindow" target="waveform">
+          <mxGeometry x="0.6" y="10" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="comp_mw_kb" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;exitX=1;exitY=0.08;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="mainwindow" target="keyboard">
+          <mxGeometry x="0.7" y="10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="425" y="203" />
+              <mxPoint x="425" y="152" />
+              <mxPoint x="856" y="152" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="comp_mw_as" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;exitX=0.82;exitY=0;exitDx=0;exitDy=0;entryX=0.1;entryY=0;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="mainwindow" target="audiostream">
+          <mxGeometry x="0.85" y="-10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="335" y="118" />
+              <mxPoint x="1188" y="118" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="comp_mw_sink" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;exitX=0.92;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="mainwindow" target="qaudiosink">
+          <mxGeometry x="0.9" y="-10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="371" y="28" />
+              <mxPoint x="1450" y="28" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="assoc_sink_as" value="pulls audio" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.79;entryY=0;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="qaudiosink" target="audiostream">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="comp_kb_kd" value="36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;fontSize=11;" edge="1" parent="1" source="keyboard" target="keydef">
+          <mxGeometry x="0.5" y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="comp_mw_pp" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;exitX=0.38;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="mainwindow" target="pianoparams">
+          <mxGeometry x="0.5" y="10" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="comp_mw_fp" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;exitX=0.72;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="mainwindow" target="fourierpiano">
+          <mxGeometry x="0.7" y="-10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="299" y="618" />
+              <mxPoint x="533" y="618" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="comp_as_sv" value="16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="audiostream" target="synthvoice">
+          <mxGeometry x="0.6" y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="comp_as_pp" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;exitX=0;exitY=0.88;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="audiostream" target="pianoparams">
+          <mxGeometry x="0.8" y="-10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1115" y="487" />
+              <mxPoint x="1115" y="598" />
+              <mxPoint x="242" y="598" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="assoc_as_fp" value="calls DSP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;dashed=1;exitX=0;exitY=0.94;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="audiostream" target="fourierpiano">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1132" y="508" />
+              <mxPoint x="1132" y="618" />
+              <mxPoint x="765" y="618" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- DSP Dependencies -->
+        <mxCell id="dep_fp_pp" value="&lt;&lt;uses&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="fourierpiano" target="pianoparams">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dep_fp_sv" value="&lt;&lt;updates&gt;&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;" edge="1" parent="1" source="fourierpiano" target="synthvoice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

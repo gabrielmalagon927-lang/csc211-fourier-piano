@@ -1,0 +1,23 @@
+# Build outputs
+build/
+*-build/
+CMakeUserPresets.json
+
+# Qt Creator local user settings and caches
+.qtcreator/
+*.pro.user*
+*.user*
+.qtc_clangd/
+
+# Compiled binaries and objects
+*.o
+*.obj
+*.a
+*.exe
+*.dll
+*.pdb
+
+# Generated audio exports and OS files
+*.wav
+.DS_Store
+Thumbs.db
